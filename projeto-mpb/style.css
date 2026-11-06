@@ -5,10 +5,10 @@
     padding: 0px;
 }
 body {
-    font-family:Georgia, 'Times New Roman', Times, serif;
     margin: 0;
     width: 100%;
     background-color: #f8f5f5;
+    overflow-x: hidden;
 
 }
 
@@ -19,24 +19,28 @@ header {
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    height: 1000px;   
+    height: 1000px; 
+    font-family: Arial, Helvetica, sans-serif; 
+
 }
 
 nav {
-    background-color: rgb(240, 223, 226);
-    padding: 5px 0;
+    background-color: rgba(9, 9, 9, 0.848);
     display: flex;
     gap: 70px;
-    justify-content: center;
+    justify-content: flex-start;
+    padding-left: 50px;
+    padding-top: 30px;
+    padding-bottom: 30px;
+    top: 0px;
     position: fixed;
-    top: 0;
     width: 100%;
     align-items: center;
 
 }  
 
  nav a{ 
-    color: rgb(180, 16, 95);
+    color: rgb(251, 250, 250);
     text-decoration:none;
     font-weight: lighter;
     font-family: Arial, Helvetica, sans-serif;
@@ -49,12 +53,13 @@ nav > a:hover {
     
 }
 
-.marisa{
-    color: rgb(180, 16, 95);
+nav h1{
+    color: rgb(247, 246, 246);
     text-decoration: none;
     font-family: "Archivo Black", sans-serif;
     font-weight: 400;
     font-style: normal;
+    margin: 0;
 }
 
 .fino {
@@ -105,32 +110,6 @@ nav > a:hover {
 
 .textos:hover {
     box-shadow: 7px 5px 7px 7px#0e010137;
-}
-.dropdown a {
-    position: relative;
-    color:  rgb(180, 16, 95);
-    text-decoration: none;
-}
-
-
-.submenu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    background:  rgb(240, 223, 226);
-    min-width: 100px;
-    min-height: 5px;
-    flex-direction: column;
-    padding: 10px;
-}
-
-.submenu a {
-    display: block;
-    padding: 5px 10px;
-}
-
-.dropdown:active .submenu {
-    display: flex;
 }
 
 
@@ -203,17 +182,7 @@ video {
     display: flex;
     max-width: 600px;
 }
-#veloso:hover {
-    box-shadow: 7px 4px 10px 7px #0e010148;;
-    padding: 15px;
-    border-radius: 20px;
-}
 
-#buarque:hover {
-     box-shadow: 7px 4px 10px 7px #0e010148;;
-    padding: 15px;
-    border-radius: 20px;
-}
 footer {
     text-align: center;
     padding: 5px;
@@ -221,3 +190,679 @@ footer {
     color: aliceblue;
     font-size: 0.8em;
 }
+
+/*pág.vida*/
+body.pagvida {
+    margin: 0;
+    width: 100%;
+    background-color: #f8f5f5;
+
+}
+
+header.fundo {
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 1000px; 
+    font-family: Arial, Helvetica, sans-serif; 
+    margin-right: 0;
+    padding-right:0 ;
+
+}
+
+#fundo-vida {
+    margin-right: 0;
+    padding-right: 0;
+    width: 1000;
+}
+
+select {
+    margin-top: 20px;
+    margin-left: 280px;
+    padding: 15px 440px;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    background-color: #e2ded5;
+    border: none;
+    border-radius: 30px;
+    color: #444;
+    cursor: pointer;
+    
+}
+
+.titulo {
+    text-align: center;
+    font-size: 4rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    margin-top: 30px;
+}
+
+.anos {
+   display: block;
+   border: 1px solid white;
+   font-size: 0.95rem;
+   color: #454444;
+   cursor: pointer;
+   padding: 15px 270px;
+   margin-left: 310px;
+   padding-left: 16px;
+   font-size: 14px;
+   letter-spacing: 1px;
+   background-color: #f8f5f5;
+}
+
+.anos:hover {
+    background-color: #00000043;
+    border: 1px solid white;
+}
+
+#linha-vida {
+   border: none;
+   border-top: 1px solid rgba(0, 0, 0, 0.134);
+   margin-top: 20px ;
+   margin-bottom: 20px;
+   margin-left: 310px;
+   height: 0px;
+   width: 900px;
+}
+.nascimento {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.descricao {
+    flex: 1;
+}
+
+
+
+.container {
+    width: 100%;
+    max-width: 900px; 
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============================
+   A MÁGICA DOS INPUTS ESCONDIDOS
+   ============================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Expanded:wght@100&display=swap');
+
+input[type="radio"], 
+input[type="checkbox"] {
+    display: none;
+}
+
+/* Esconde todos os painéis e títulos do menu por padrão */
+.painel, 
+.titulo-selecionado {
+    display: none;
+}
+
+/* Mostra o conteúdo correto baseado no Rádio selecionado */
+#titulo:checked ~ .container .painel-2020,
+#data:checked ~ .container .painel-2010,
+#versoes:checked ~ .container .painel-2000,
+#teatro:checked ~ .container .painel-1990,
+#cinema:checked ~ .container .painel-1980,
+#fora:checked ~ .container .painel-1970 {
+    display: block;
+}
+
+/* Troca o texto da barra do menu para a década selecionada */
+#decada-2020:checked ~ .container .t-2020,
+#decada-2010:checked ~ .container .t-2010,
+#decada-2000:checked ~ .container .t-2000,
+#decada-1990:checked ~ .container .t-1990,
+#decada-1980:checked ~ .container .t-1980,
+#decada-1970:checked ~ .container .t-1970,
+#decada-1960:checked ~ .container .t-1960 {
+    display: inline;
+}
+
+/* Lógica de abrir/fechar o Dropdown pelo Checkbox */
+#abre-fecha-menu:checked ~ .container .dropdown-lista {
+    display: block; /* Mostra a lista */
+}
+
+#abre-fecha-menu:checked ~ .container .seta {
+    transform: rotate(180deg); /* Gira a setinha pra cima! */
+}
+
+#decada-2020:checked ~ .container .painel-2020,
+#decada-2010:checked ~ .container .painel-2010,
+#decada-2000:checked ~ .container .painel-2000,
+#decada-1990:checked ~ .container .painel-1990,
+#decada-1980:checked ~ .container .painel-1980,
+#decada-1970:checked ~ .container .painel-1970,
+#decada-1960:checked ~ .container .painel-1960 {
+    display: block;
+}
+
+/* Troca o texto da barra do menu para a década selecionada */
+#decada-2020:checked ~ .container .t-2020,
+#decada-2010:checked ~ .container .t-2010,
+#decada-2000:checked ~ .container .t-2000,
+#decada-1990:checked ~ .container .t-1990,
+#decada-1980:checked ~ .container .t-1980,
+#decada-1970:checked ~ .container .t-1970,
+#decada-1960:checked ~ .container .t-1960 {
+    display: inline;
+}
+
+/* Lógica de abrir/fechar o Dropdown pelo Checkbox */
+#abre-fecha-menu:checked ~ .container .dropdown-lista {
+    display: block; /* Mostra a lista */
+}
+
+#abre-fecha-menu:checked ~ .container .seta {
+    transform: rotate(180deg); /* Gira a setinha pra cima! */
+}
+
+/* Lógica de abrir/fechar o Dropdown pelo Checkbox */
+#abre-fecha-filtro:checked ~ .container .dropdown-lista {
+    display: block; /* Mostra a lista */
+}
+
+#abre-fecha-filtro:checked ~ .container .seta {
+    transform: rotate(180deg); /* Gira a setinha pra cima! */
+}
+
+.dropdown-topo span:not(.seta) {
+    display: none;
+}
+/* Exibir o texto do filtro selecionado no topo do dropdown */
+#titulo:checked ~ .container .filtro-titulo,
+#data:checked ~ .container .filtro-data,
+#versoes:checked ~ .container .filtro-versoes,
+#teatro:checked ~ .container .filtro-teatro,
+#cinema:checked ~ .container .filtro-cinema,
+#fora:checked ~ .container .filtro-fora {
+    display: inline;
+}
+
+/* Exibir os painéis/conteúdos de acordo com o filtro selecionado */
+#titulo:checked ~ .container .painel-titulo,
+#data:checked ~ .container .painel-data,
+#versoes:checked ~ .container .painel-versoes,
+#teatro:checked ~ .container .painel-teatro,
+#cinema:checked ~ .container .painel-cinema,
+#fora:checked ~ .container .painel-fora {
+    display: block;
+}
+/* ============================
+   ESTILOS DO MENU DROPDOWN
+   ============================ */
+.dropdown-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 60px;
+    margin-top: 50px;
+    margin-left: 510px;
+    width: 500px;
+}
+.dropdown-container-cancoes {
+    position: relative;
+    width: 100%;
+    margin-bottom: 60px;
+    margin-top: 50px;
+    margin-left: 405px;
+    width: 500px;
+}
+
+/* A barra redondinha de cima */
+.dropdown-topo {
+    background-color: #e5e3d9;
+    padding: 25px 30px;
+    border-radius: 30px; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 18px;
+    color: #555;
+    user-select: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-family:"Encode Sans Semi Expanded", sans-serif ;
+}
+
+.seta {
+    font-size: 12px;
+    transition: transform 0.3s ease; }
+
+
+.dropdown-lista {
+    display: none; 
+    position: absolute; 
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background-color: #dcdad1;
+    border-radius: 15px;
+    overflow: hidden;
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    font-family:"Encode Sans Semi Expanded", sans-serif ;
+}
+
+.dropdown-lista label {
+    display: block;
+    padding: 15px 30px;
+    cursor: pointer;
+    color: #444;
+    font-size: 15px;
+    border-bottom: 1px solid #ceccc3;
+}
+
+.dropdown-lista label:last-child {
+    border-bottom: none;
+}
+
+.dropdown-lista label:hover {
+    background-color: #ceccc3;
+}
+
+/* ============================
+   ESTILOS DO CONTEÚDO 
+   ============================ */
+.content {
+    width: 100%;
+}
+
+.titulo-principal {
+    font-size: 3.5rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+    margin-left: 595px; 
+    color: #222;
+    letter-spacing: 2px;
+}
+
+.painel {
+   text-align: center;
+}
+
+
+
+.ano-item{
+    display: inline-block;
+    margin-bottom: 20px;
+    width: 450px;
+    background-color: #eae7e7;
+    border: 1.8px solid white;
+    text-align: left;
+    padding: 15px 10px;
+}
+
+.radio-oculto {
+    display: none;
+}
+
+.radio-oculto:checked + .ano-item {
+    background-color: white;
+}
+#dec-2020, #dec-2010, #dec-2000, #dec-1990, #dec-1980, #dec-1970, #dec-1960{
+    margin-left: 340px;
+    width: 100%;
+    display: flex;
+}
+
+
+
+hr {
+    border: none;
+    border-top: 1px solid  #d4d2c8;
+    margin-bottom: 50px;
+    width: 899px;
+    margin-left: 338px;
+}
+
+
+.ano-item:not(.ativo) {
+    color: #777;
+}
+
+.ano-item:hover {
+    background-color: #00000043;
+    width: 450px;
+}
+
+.painel-2020:has(#ano-22:checked) #obra-22 {
+    display: flex;
+}
+
+.painel-2020:has(#ano-26:checked) #obra-26 {
+    display: flex;
+}
+
+.painel-2010:has(#ano-11:checked) #obra-11 {
+    display: flex;
+}
+
+.painel-2000:has(#ano-00:checked) #obra-00 {
+    display: flex;
+}
+
+.painel-2000:has(#ano-01:checked) #obra-01 {
+    display: flex;
+}
+
+.painel-2000:has(#ano-02:checked) #obra-02 {
+    display: flex;
+}
+
+.painel-2000:has(#ano-03:checked) #obra-03 {
+    display: flex;
+}
+
+.painel-2000:has(#ano-06:checked) #obra-06 {
+    display: flex;
+}
+
+.painel-2000:has(#ano-08:checked) #obra-08 {
+    display: flex;
+}
+
+.painel-1990:has(#ano-90:checked) #obra-90 {
+    display: flex;
+}
+
+.painel-1990:has(#ano-91:checked) #obra-91 {
+    display: flex;
+}
+
+.painel-1990:has(#ano-94:checked) #obra-94 {
+    display: flex;
+}
+
+.painel-1990:has(#ano-96:checked) #obra-96 {
+    display: flex;
+}
+
+.painel-1990:has(#ano-98:checked) #obra-98 {
+    display: flex;
+}
+
+.painel-1980:has(#ano-85:checked) #obra-85 {
+    display: flex;
+}
+
+.painel-1980:has(#ano-87:checked) #obra-87 {
+    display: flex;
+}
+
+.painel-1980:has(#ano-89:checked) #obra-89 {
+    display: flex;
+}
+
+.painel-1970:has(#ano-76:checked) #obra-76 {
+    display: flex;
+}
+
+.painel-1960:has(#ano-67:checked) #obra-67 {
+    display: flex;
+}
+
+
+
+.detalhes-obra {
+    display: none;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    margin-left: 338px;
+    flex: 1;
+    margin-bottom: 5rem;
+}
+
+.texto-obra h2 {
+    font-size: 1.8rem;
+    font-weight: 300;
+    margin-bottom: 15px;
+    color: #333;
+    white-space: nowrap;
+   
+}
+
+.texto-obra p {
+    font-size: 0.9rem;
+      color: #666;
+       white-space: nowrap;
+}
+
+.img-obra {
+    width: 100%;
+    margin-left: 9rem;
+}
+
+#img-22, #img-26, #img-01, #img-08, #img-85, #img-87, #img-76{
+    width: 300px;
+    height: 400px;
+}
+
+#img-11, #img-00, .img-06 {
+    width: 200px;
+}
+
+#img2-06 {
+    margin-left: 200px;
+    margin-top: -200px;
+}
+
+#img-02, #img-91, #img-94, #img-96, #img-89, #img-67  {
+    width: 200px;
+    height: 200px;
+}
+#img2-02 {
+    width: 200px;
+    height: 300px;
+    margin-left: 200px;
+    margin-top: -202px;
+}
+
+#img-03, #img-90, #img-98 {
+    width: 300px;
+    height: 200px;
+}
+
+.saber-mais {
+    display: inline-block;
+    margin-top: 15px;
+    color: #888;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.saber-mais:hover{
+    color: #000;
+}
+
+
+.checkbox-escondido{
+    display: none;
+}
+
+.fundo-escuro{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.6);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+}
+
+.checkbox-escondido:checked ~.fundo-escuro {
+    display: flex;
+}
+
+.caixa-modal {
+    background-color: #f2f0eb;
+    width: 80%;
+    max-width: 700px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0px 5px 20px rgba(0,0,0,0.3);
+}
+
+.fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.fechar:hover {
+    color: #000;
+}
+
+.fechar:checked {
+    display: flex;
+}
+
+.btn {
+    padding: 25px 40px; 
+    border-radius: 30px; 
+    border: none; 
+    background-color: #e5e3d9; 
+    font-size: 18px;
+    font-family: 'Encode Sans Semi Expanded', sans-serif; 
+    cursor: pointer; 
+    color: #555; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05); 
+    font-weight: bold; 
+    height: 100%;
+}
+
+
+.barra-pesquisa-container {
+    margin: 40px 0 10px 220px;
+    display: flex;
+    gap: 15px;
+    width: 1100px;
+    align-items: center;
+}
+
+.input-pesquisa {
+    flex: 1;
+    padding: 20px 30px;
+    border-radius: 30px;
+    border: none;
+    background-color: #e5e3d9;
+    font-size: 16px;
+    font-family: 'Encode Sans Semi Expanded', sans-serif;
+    outline: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.btn-acao {
+    padding: 20px 40px;
+    border-radius: 30px;
+    border: none;
+    background-color: #e5e3d9;
+    font-size: 16px;
+    font-family: 'Encode Sans Semi Expanded', sans-serif;
+    cursor: pointer;
+    color: #555;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    font-weight: bold;
+}
+
+.btn-acao:hover {
+    background-color: #ceccc3;
+}
+
+.filtro-container {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.lista-cancoes-container {
+    text-align: left;
+    margin-left: 220px;
+    width: 1100px;
+    display: block;
+}
+
+.cancao-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #eae7e7;
+    padding: 30px 40px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border: 1.8px solid white;
+}
+
+.cancao-info {
+    display: flex;
+    align-items: baseline;
+    gap: 50px;
+}
+
+.cancao-ano {
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: #333;
+    font-family: 'Archivo Black', sans-serif;
+}
+
+.cancao-detalhes h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.cancao-detalhes p {
+    color: #666;
+    font-size: 1rem;
+}
+
+.btn-ver-letra {
+    background-color: #e5e3d9;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Encode Sans Semi Expanded', sans-serif;
+    font-size: 15px;
+    color: #444;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: inline-block;
+}
+
+.btn-ver-letra:hover {
+    background-color: #ceccc3;
+}
+
+.modal-texto {
+    white-space: pre-line;
+    line-height: 1.6;
+    color: #444;
+}
+
+#data:checked ~ .container.lista-cancoes-container{
+    display: flex;
+    flex-direction: column;
+}
+
+#data:checked ~ .container .cancao-card[data-ano="1989"] {order: 1;} 
+
